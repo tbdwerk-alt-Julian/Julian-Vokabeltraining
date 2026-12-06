@@ -493,6 +493,21 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .urow.prow.on { border-color: var(--accent); }
 .prow .pi { font-size: 26px; }
 @media (max-width: 620px) { .urow { grid-template-columns: 1fr; } .urow .ubar { grid-row: auto; } .urow.prow { grid-template-columns: auto 1fr; } .urow.prow .btn { grid-column: 1 / -1; } }
+/* Handy quer (wenig Höhe): Aktionstasten als zweispaltiges Raster, damit Leben, Ausdauer und Hotbar im Bild bleiben.
+   Steht bewusst am Ende, weil die Tasten-Gestaltung weiter oben sonst gewinnt. */
+@media (max-height: 520px) {
+  .actions { display: grid !important; grid-template-columns: repeat(2, auto); gap: 5px !important; max-width: none !important; }
+  .actions .btn.small { font-size: 10px !important; padding: 5px 8px !important; gap: 4px !important; justify-content: center; }
+  .actions .btn kbd { display: none; }
+  .quest .prog { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #ringPanel .hint { display: none; }
+  .slot { width: 32px !important; height: 32px !important; }
+  .toast { top: 38%; max-width: 70vw; white-space: normal; text-align: center; }
+  .interact { top: 49%; }
+  #season .card.sp { overflow-y: auto; }
+  .sp-head { padding: 10px 14px 8px; }
+  .sp-head h2 { font-size: 20px; }
+}
 </style>
 </head>
 <body>
