@@ -1309,6 +1309,7 @@ import { xpNeedFor, MAX_LEVEL, normalizeXp, wordTime, bossDrops, BOSS_PITY, week
   window.addEventListener('keydown', e => {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) { if (e.key === 'Escape' && !battleOn && $('station').hidden) e.target.blur(); else return; }
     keys[e.key.toLowerCase()] = true; if (hud.classList.contains('on')) setInput('key');
+    if (!$('newWord').hidden && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { if (e.key !== 'Escape' && document.activeElement !== $('nwOk')) { e.preventDefault(); $('nwOk').click(); } return; } // die Karte will bestätigt werden
     if (!hud.classList.contains('on')) { if (e.key === 'Escape') { $('vocabScreen').hidden = true; $('settings').hidden = true; $('backup').hidden = true; closePractice(); } return; }
     if (e.key === ' ') { e.preventDefault(); if (!uiOpen()) roll(); }
     if (e.key.toLowerCase() === 'f' && !uiOpen()) toggleMount();

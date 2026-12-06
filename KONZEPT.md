@@ -267,3 +267,17 @@ Beim Erstellen und jederzeit in den Einstellungen, 3D drehbar, Zufalls-Knopf:
 
 ## Nicht gewählt (bewusst draußen)
 Elemente · Klassen-System · Wochen-Boss · Geister-Wörter · Hörverstehen · Übersetzungsrichtung-Stationen · Reittier-Rennen · Tag-Nacht · Fotomodus · Vokabel-Block bei Boss-Attacken · Boss-Schwachstelle · Beschwörer-Mechanik · Boss-Rang · Hardmode · Vibration · Controller-Bildschirmtastatur
+
+---
+
+## Stand der Umsetzung (6. 12. 2026)
+
+Das Konzept oben ist der Plan vom 28. 10. und bleibt unverändert stehen. Gebaut wurde fast alles davon, einiges kam dazu, weniges fehlt.
+
+**Umgesetzt:** fünf Gebiete mit eigenen Gegnern, Quests, Wetter und Boss, Ignatius mit vier Phasen, Kämpfe mit Tippen, Combos, Hinweisen, Finisher und Revanche-Wörtern, Grundkurs und Erweiterungskurs, Sterne, Units je Gebiet, Beispielsätze als Lückentext, neue Wörter werden erst gezeigt, Ausrüstung, Händler, Schmiede, Stall mit drei Reittieren, Begleiter Lumi, Lager mit Trophäenwand, Tagesaufgaben, Login-Bonus, Saison-Pass, Statistik, drei Spielstände mit Autosave, Musik und Geräusche, Einstellungen für Steuerung, Grafik, Lernen und Ton, Controller, Handy im Querformat als App.
+
+**Dazugekommen:** Tag und Nacht, Grüfte mit Vokabel-Schlössern in jedem Gebiet, Wahrzeichen mit geheimen Quests, Runensplitter und Felle, Fähigkeitsbaum, neun fertige Wortpakete, Üben ohne Kampf, Sicherungsdatei, Abspann.
+
+**Nicht umgesetzt:** Multiplayer (Abschnitt 12), Freundesliste und Rangliste sowie Erinnerungen (Abschnitt 11), der freie Charakter-Editor (Abschnitt 15, stattdessen vier Helden), frei belegbare Tasten und Barrierefreiheits-Optionen (Abschnitt 13), Foto vom Buch (Abschnitt 16).
+
+Was geprüft wurde, steht in [TESTBERICHT.md](TESTBERICHT.md).

@@ -1,8 +1,59 @@
-# VocabQuest – Ablaufplan bis Sonntag (1. 11. 2026)
+# VocabQuest – Stand und Plan
+
+Stand: Sonntag, 6. 12. 2026. **Das Spiel ist fertig** und unter https://tbdwerk-alt-julian.github.io/Julian-Vokabeltraining/ online. Alle Funktionen wurden einmal vollständig durchgegangen, das Ergebnis steht in [TESTBERICHT.md](TESTBERICHT.md).
+
+## Fertigstellung am 6. 12. 2026
+
+**Lernen**
+- Units an- und abschalten, einem Gebiet zuordnen, „Nur diese“ vor einer Arbeit
+- Neun Wortpakete für Klasse 9 und 10 mit je 30 Wörtern und Beispielsatz
+- Listen einfügen mit Bericht und Erkennung, ob Englisch vorne steht
+- Üben ohne Kampf über U, Runenstein, Pause und Vokabel-Fenster
+- Grundkurs mit vier Antworten zur Wahl, Erweiterungskurs mit Lückentexten und Modus Streng
+- Antwortprüfung mit Tippfehler-Toleranz nach Wortlänge und zweiter Schreibweise
+
+**Spiel**
+- Erfahrungskurve bis Level 100, alte Spielstände werden umgerechnet
+- Jedes Gebiet merkt sich Quests, Truhen, Stationen und Boss-Tor getrennt
+- Truhen und Stationen füllen sich täglich, goldene Truhen wöchentlich
+- Zehn Runensplitter je Gebiet, fünf Felle für das Reittier
+- Fähigkeitsbaum mit zehn Fähigkeiten und 99 Stufen
+- Boss-Waffe spätestens nach einer festen Zahl von Siegen
+- Ausrüstung und Trophäen nur einmal, Doppeltes wird zu Münzen
+- Abspann nach dem Sieg über Ignatius
+- Sicherungsdatei für Spielstände, Vokabeln und Einstellungen
+- Handy im Querformat: alles im Bild
+
+**Technik**
+- Regeln in `src/rules.js`, Wortpakete in `src/packs.js`, 61 Tests unter `tests/` (`npm test`)
+
+## Nächste sinnvolle Schritte
+
+1. **Julians eigene Vokabeln eintragen**, sobald Buch und Unit bekannt sind: Vokabeln, Liste einfügen. Bis dahin tragen die neun Wortpakete.
+2. **Julian spielen lassen** und zuschauen: Wo hakt es bei Steuerung, Tempo und Texten?
+3. **Auf dem echten Handy prüfen**, iPhone und Android, quer. Im Test lief nur die Emulation im Browser.
+4. **Balance nach echtem Spiel** nachziehen, falls ein Gebiet zu leicht oder zu zäh ist.
+
+## Bewusst nicht enthalten
+
+Multiplayer per Einladungslink, Freundesliste mit Rangliste, Erinnerungen als Push-Nachricht, freier Charakter-Editor, frei belegbare Tasten. Die ersten drei brauchen einen Server.
+
+## Bekannte Grenzen
+
+- Der Browser begrenzt die Bildrate auf die Hertz des Monitors.
+- Auf dem Intel-Laptop „Schön“ einstellen, auf dem Gaming-PC „Sehr schön“.
+- Die Figuren sind freie Low-Poly-Modelle von KayKit und Quaternius, kein Fotorealismus.
+- Der Spielstand liegt im Browser des Geräts. Für ein zweites Gerät gibt es die Sicherungsdatei, kein Konto.
+
+---
+
+# Verlauf bis zum 1. 11. 2026
+
+Der Rest dieser Datei ist der Bauplan aus der Woche vom 28. 10. bis 1. 11. 2026 und bleibt als Protokoll stehen.
 
 Stand: Freitag, 31. 10. 2026. Alles unten ist im Spiel und committet, außer die Punkte unter „Offen“.
 
-## Fertig (seit Donnerstag)
+## Fertig bis 31. 10. (seit Donnerstag)
 
 **Grafik**
 - Himmel mit Atmosphäre, Wolken, Sonne, Mond, Sternen; Tag-Nacht-Zyklus (25 Min), Einstellung Tag/Abend/Nacht
@@ -123,7 +174,7 @@ Stand: Freitag, 31. 10. 2026. Alles unten ist im Spiel und committet, außer die
 4. ✅ **Smoke-Test**: alle fünf Gebiete laden fehlerfrei (lokal), Handy quer geprüft; Boss-Kampf online bereits am 30.10. bestätigt. Dabei gefixt: Sonne mittags gedämpft, Kamera-Schutz gegen NaN beim Drehen des Handys.
 5. ✅ **Kurzanleitung** für Julian (Tasten, Fähigkeiten, Gebiete, wo was ist) als README-Abschnitt.
 
-## Offen – Reihenfolge bis Sonntag
+## Damals offen – Reihenfolge bis Sonntag
 
 1. **Freitag: Vokabeln.** Julians Englischbuch und aktuelle Unit eintragen (📚 Vokabeln → Liste einfügen). Ohne echte Wörter bleibt es ein Demo.
 2. **Boss-Kämpfe:** alle fünf (Waldtroll, Sandwurm, Kirschgeist, Lavadrache, Ignatius mit 4 Phasen) bis zum Sieg getestet – Trophäen, Drops und Freischaltungen kommen an. Erledigt.
@@ -132,7 +183,7 @@ Stand: Freitag, 31. 10. 2026. Alles unten ist im Spiel und committet, außer die
 5. **Handy außerhalb des WLANs: erledigt.** Das Spiel läuft öffentlich unter https://tbdwerk-alt-julian.github.io/Julian-Vokabeltraining/ – GitHub baut es nach jedem Push automatisch neu (Workflow `.github/workflows/pages.yml`, ca. 1 Minute). Das Repository ist dafür öffentlich. Vorbereitet: `npm run build` erzeugt den Ordner `dist/` (geprüft, Modelle laden), alle Pfade sind relativ, läuft also auch unter einem Unterordner wie GitHub Pages. Es fehlt nur noch ein Konto.
 6. **Später:** Multiplayer per Link (Server nötig), Emotes, Freunde-Rangliste.
 
-## Bekannte Grenzen
+## Bekannte Grenzen (Stand 1. 11.)
 - Browser begrenzt die Bildrate auf die Monitor-Hertz (60/144/240).
 - Auf dem Intel-Laptop „Schön“, auf dem Gaming-PC „Sehr schön“ einstellen.
 - Figuren sind Low-Poly (KayKit/Quaternius, frei nutzbar), kein Fotorealismus.
