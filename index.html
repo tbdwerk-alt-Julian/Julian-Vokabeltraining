@@ -455,12 +455,13 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 #updateBar { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 70; display: flex; gap: 10px; align-items: center; padding: 8px 10px 8px 14px; border-radius: 99px; background: linear-gradient(180deg, rgba(22,30,38,.95), rgba(8,12,18,.96)); border: 1px solid rgba(124,255,155,.5); box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 24px rgba(124,255,155,.25); font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .04em; }
 #updateBar[hidden] { display: none; }
 /* Fähigkeitsbaum */
-.skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; }
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; padding: 14px; max-height: min(64vh, 660px); overflow-y: auto; }
+.skill .skbar { display: block; height: 8px; border-radius: 6px; background: rgba(255,255,255,.1); overflow: hidden; } .skill .skbar u { display: block; height: 100%; background: var(--accent); text-decoration: none; }
 .skill { border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 14px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.2)); display: flex; flex-direction: column; gap: 8px; text-align: center; }
 .skill.maxed { border-color: rgba(255,209,102,.5); box-shadow: 0 0 20px rgba(255,209,102,.15); }
-.skill .sk-icon { font-size: 34px; }
+.skill .sk-icon { font-size: 28px; line-height: 1.1; }
 .skill h3 { margin: 0; font-family: var(--display); font-size: 16px; letter-spacing: .04em; } .skill h3 span { display: block; font-size: 11px; color: var(--muted); letter-spacing: .1em; margin-top: 2px; }
-.skill p { margin: 0; font-size: 12px; color: var(--muted); min-height: 48px; }
+.skill p { margin: 0; font-size: 12px; color: var(--muted); min-height: 34px; }
 .skill .dots { display: flex; justify-content: center; gap: 6px; } .skill .dots i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); } .skill .dots i.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px rgba(124,255,155,.6); }
 @media (max-width: 700px) { .skill-grid { grid-template-columns: 1fr; } .skill p { min-height: 0; } }
 /* Story-Intro */
@@ -470,6 +471,28 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .introText { max-width: 820px; padding: 0 24px; text-align: center; font-family: var(--display); font-weight: 600; font-size: clamp(20px, 3.4vw, 34px); letter-spacing: .06em; line-height: 1.5; color: #e8e4dc; opacity: 0; transform: translateY(8px); transition: opacity .7s, transform .7s; text-shadow: 0 0 24px rgba(255,255,255,.12); }
 .introText.show { opacity: 1; transform: none; }
 .introSkip { position: absolute; right: 24px; bottom: 20px; font-family: var(--display); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+.clozeline { text-align: center; font-size: clamp(15px, 2.6vw, 19px); line-height: 1.45; background: rgba(255,255,255,.05); border: 1px dashed var(--line); border-radius: 12px; padding: 8px 12px; margin-top: -6px; }
+.clozeline[hidden], .choicebox[hidden] { display: none !important; }
+.choicebox { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cbtn { justify-content: flex-start; text-transform: none; letter-spacing: 0; font-size: 16px; padding: 12px; text-align: left; }
+.cbtn kbd { margin: 0 8px 0 0; }
+.cbtn:disabled { opacity: .6; cursor: default; }
+.cbtn.right, .cbtn.right:disabled { border-color: var(--accent); background: rgba(124,255,155,.2); opacity: 1; }
+.cbtn.wrong, .cbtn.wrong:disabled { border-color: var(--danger); background: rgba(255,77,109,.2); opacity: 1; }
+.cbtn.gone, .cbtn.gone:disabled { opacity: .25; text-decoration: line-through; }
+@media (max-width: 460px) { .choicebox { grid-template-columns: 1fr; } .cbtn { padding: 10px; } }
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.vrow { cursor: pointer; } .vrow:hover { background: rgba(255,255,255,.07); } .vrow.off { opacity: .45; }
+.ulist { display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow: auto; }
+.urow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) auto; gap: 6px 12px; align-items: center; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.urow.off { opacity: .55; }
+.urow .ubar { grid-column: 1 / -1; grid-row: 2; height: 5px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+.urow .ubar i { display: block; height: 100%; background: var(--accent); }
+.urow.prow { grid-template-columns: auto minmax(0, 1fr) auto; }
+.urow.prow.on { border-color: var(--accent); }
+.prow .pi { font-size: 26px; }
+@media (max-width: 620px) { .urow { grid-template-columns: 1fr; } .urow .ubar { grid-row: auto; } .urow.prow { grid-template-columns: auto 1fr; } .urow.prow .btn { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -541,8 +564,20 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
       <h1>Vocab<span>Quest</span></h1>
       <p class="muted">Fünf Gebiete, fünf Bosse, ein Schattenkönig. Jedes richtige Wort ist ein Schlag – jeder Fehler kostet dich.</p>
       <div class="slots" id="slots"></div>
-      <div class="row"><button class="btn primary" id="newGame">Neues Abenteuer</button><button class="btn" id="vocabBtnStart">📚 Vokabeln</button></div>
+      <div class="row"><button class="btn primary" id="newGame">Neues Abenteuer</button><button class="btn" id="vocabBtnStart">📚 Vokabeln</button><button class="btn" id="bkBtn" title="Spielstände als Datei sichern oder einspielen">💾 Sicherung</button></div>
       <p class="hint" id="startHint">Vokabeln eingeben, dann loslegen – dein Fortschritt wird im Browser gespeichert.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="backup" hidden style="z-index:4;">
+    <div class="card stack" style="width:min(560px,100%);">
+      <div class="row" style="justify-content:space-between;align-items:center;"><div><div class="eyebrow">Sicherung</div><h2>Spielstände sichern</h2></div><button class="btn small" id="bkClose">Schließen</button></div>
+      <p class="hint" style="margin:0;">Spielstände, Vokabeln und Einstellungen liegen nur in diesem Browser. Mit einer Sicherungsdatei nimmst du alles auf ein anderes Gerät mit oder holst es zurück, wenn der Browser geleert wurde.</p>
+      <p class="hint" id="bkInfo" style="margin:0;"></p>
+      <div class="row"><button class="btn primary" id="bkSave">💾 Sicherung speichern</button></div>
+      <div class="field"><label for="bkFile">Sicherung einspielen</label><input type="file" id="bkFile" accept=".json,application/json"></div>
+      <p class="hint" id="bkMsg" style="margin:0;min-height:1.4em;"></p>
+      <div class="row"><button class="btn" id="bkLoad" hidden>Diese Sicherung einspielen</button></div>
     </div>
   </div>
 
@@ -561,8 +596,8 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
       </div>
       <div class="field"><label>Kurs</label>
         <div class="choices" id="kurs">
-          <button class="choice" aria-pressed="false" data-v="G"><div class="t">Grundkurs</div><div class="d">Multiple-Choice erlaubt, Hinweise immer da</div></button>
-          <button class="choice" aria-pressed="true" data-v="E"><div class="t">Erweiterungskurs</div><div class="d">Tippen, Zeitdruck, Hinweise nur durch Quests</div></button>
+          <button class="choice" aria-pressed="false" data-v="G"><div class="t">Grundkurs</div><div class="d">Antworten auswählen oder tippen, mehr Zeit, Hinweise immer da</div></button>
+          <button class="choice" aria-pressed="true" data-v="E"><div class="t">Erweiterungskurs</div><div class="d">Tippen, Zeitdruck, Lückentexte · dafür mehr Erfahrung</div></button>
         </div>
       </div>
       <div class="field" id="modusField"><label>Modus</label>
@@ -604,7 +639,7 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   <div class="overlay" id="settings" hidden>
     <div class="card stack settings">
       <div class="row" style="justify-content:space-between;align-items:center;"><div><div class="eyebrow">Einstellungen</div><h2>Alles anpassbar</h2></div><button class="btn small" id="closeSettings">Schließen</button></div>
-      <div class="tabs" id="stabs"><button aria-selected="true" data-t="ctrl">Steuerung</button><button aria-selected="false" data-t="gfx">Grafik</button><button aria-selected="false" data-t="snd">Ton</button><button aria-selected="false" data-t="keys">Tasten</button></div>
+      <div class="tabs" id="stabs"><button aria-selected="true" data-t="ctrl">Steuerung</button><button aria-selected="false" data-t="gfx">Grafik</button><button aria-selected="false" data-t="learn">Lernen</button><button aria-selected="false" data-t="snd">Ton</button><button aria-selected="false" data-t="keys">Tasten</button></div>
       <div class="tabpane" data-p="ctrl">
         <div class="stack" style="gap:12px;">
           <div class="field"><label>Dreh-Empfindlichkeit <span class="val" id="sensVal">1.0</span></label><input type="range" id="sens" min="0.3" max="3" step="0.1" value="1"></div>
@@ -622,46 +657,97 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
           <div class="field"><label>FPS-Anzeige</label><select id="showFps"><option value="0">Aus</option><option value="1">An</option></select></div>
         </div>
       </div>
+      <div class="tabpane" data-p="learn" hidden>
+        <div class="stack" style="gap:12px;">
+          <div class="field"><label for="setKurs">Kurs</label><select id="setKurs"><option value="G">Grundkurs · Antworten auswählen oder tippen, mehr Zeit</option><option value="E">Erweiterungskurs · tippen, Zeitdruck, Lückentexte</option></select></div>
+          <div class="field" id="setModusField"><label for="setModus">Schreibfehler im Erweiterungskurs</label><select id="setModus"><option value="S">Sanft · kleiner Tippfehler zählt als normaler Treffer</option><option value="H">Streng · Tippfehler zählt als falsch</option></select></div>
+          <div class="field"><label for="setCloze">Lückentexte</label><select id="setCloze"><option value="1">An · bekannte Wörter kommen auch als Satz mit Lücke</option><option value="0">Aus · immer nur das einzelne Wort</option></select></div>
+          <p class="hint">Der Kurs lässt sich jederzeit wechseln. Grundkurs: Bosse haben weniger Leben, eine gewählte Antwort ist in unter 3 Sekunden ein kritischer Treffer. Erweiterungskurs: 15 % mehr Erfahrung und bessere Chancen auf Boss-Waffen. Den dritten Stern gibt es nur für getippte Wörter.</p>
+        </div>
+      </div>
       <div class="tabpane" data-p="snd" hidden>
         <div class="stack" style="gap:12px;">
           <div class="field"><label>Musik <span class="val" id="musVal">70</span></label><input type="range" id="music" min="0" max="100" value="70"></div>
           <div class="field"><label>Effekte <span class="val" id="sfxVal">80</span></label><input type="range" id="sfx" min="0" max="100" value="80"></div>
-          <p class="hint">In der Vorschau ohne Ton – im Spiel: ruhige Musik auf der Karte, Boss-Musik im Kampf.</p>
+          <p class="hint">Musik und Geräusche entstehen direkt im Browser, es wird nichts nachgeladen. Der erste Klick oder Tastendruck schaltet den Ton frei.</p>
         </div>
       </div>
       <div class="tabpane" data-p="keys" hidden>
         <div class="keys">
-          <kbd>W / S</kbd><span>Vor / zurück</span><kbd>A / D</kbd><span>Links / rechts drehen</span><kbd>Leertaste</kbd><span>Ausweichrolle</span>
-          <kbd>F</kbd><span>Auf- / absteigen, Reittier rufen</span><kbd>E</kbd><span>Benutzen (NPC, Truhe, Station, Boss)</span><kbd>I</kbd><span>Inventar</span>
-          <kbd>1 – 9</kbd><span>Hotbar-Feld wählen</span><kbd>Esc</kbd><span>Einstellungen</span><kbd>Controller</kbd><span>Stick = laufen, A = Rolle, X = benutzen, Y = Inventar</span>
+          <kbd>W / S</kbd><span>Vor / zurück</span><kbd>A / D</kbd><span>Links / rechts drehen</span><kbd>Shift</kbd><span>Sprinten (zu Fuß)</span><kbd>Leertaste</kbd><span>Ausweichrolle</span>
+          <kbd>F</kbd><span>Auf- / absteigen, Reittier rufen</span><kbd>E</kbd><span>Benutzen (Bram, Händler, Truhe, Station, Gegner, Boss)</span><kbd>1 – 9</kbd><span>Hotbar-Feld wählen · im Grundkurs 1 – 4 = Antwort wählen</span>
+          <kbd>I</kbd><span>Inventar</span><kbd>M</kbd><span>Karte und Schnellreise</span><kbd>V</kbd><span>Vokabeln</span><kbd>U</kbd><span>Wörter üben, ohne Kampf</span><kbd>K</kbd><span>Fähigkeiten</span><kbd>Q</kbd><span>Tagesaufgabe</span><kbd>L</kbd><span>Saison-Pass</span>
+          <kbd>B · T · G · H</kbd><span>Gesten</span><kbd>Esc</kbd><span>Pause · Fenster schließen</span><kbd>Controller</kbd><span>Stick = laufen, A = Rolle, X = benutzen, Y = Inventar</span>
         </div>
-        <p class="hint" style="margin-top:10px;">Im fertigen Spiel frei belegbar. Vokabeln werden immer auf der Tastatur getippt.</p>
+        <p class="hint" style="margin-top:10px;">Vokabeln werden auf der Tastatur getippt. Im Grundkurs geht es auch per Klick oder Finger.</p>
       </div>
     </div>
   </div>
 
   <div class="overlay" id="vocabScreen" hidden>
     <div class="card wide stack">
-      <div class="row" style="justify-content:space-between;align-items:center;"><div><div class="eyebrow">Vokabeln</div><h2>Deine Wörter</h2></div><button class="btn small" id="closeVocab">Schließen</button></div>
+      <div class="row" style="justify-content:space-between;align-items:center;"><div><div class="eyebrow">Vokabeln</div><h2>Deine Wörter</h2></div><div class="row"><button class="btn small primary" id="vPractice">🎯 Üben</button><button class="btn small" id="closeVocab">Schließen</button></div></div>
       <div class="row" id="vocabStats"></div>
-      <div class="tabs" id="vtabs"><button aria-selected="true" data-t="list">Liste</button><button aria-selected="false" data-t="add">Hinzufügen</button><button aria-selected="false" data-t="paste">Liste einfügen</button></div>
+      <div class="tabs" id="vtabs"><button aria-selected="true" data-t="list">Liste</button><button aria-selected="false" data-t="units">Units</button><button aria-selected="false" data-t="packs">Wortpakete</button><button aria-selected="false" data-t="add">Hinzufügen</button><button aria-selected="false" data-t="paste">Liste einfügen</button></div>
       <div class="tabpane" data-p="list">
-        <div class="row" style="align-items:center;gap:8px;margin-bottom:8px;"><label class="hint">Unit</label><select id="vUnitFilter"></select><input type="search" id="vSearch" placeholder="Suchen …" autocomplete="off" style="flex:1;min-width:120px;"><button class="btn small" id="vDeleteUnit">Unit löschen</button></div>
+        <div class="row" style="align-items:center;gap:8px;margin-bottom:8px;"><label class="hint" for="vUnitFilter">Unit</label><select id="vUnitFilter"></select><input type="search" id="vSearch" placeholder="Suchen …" autocomplete="off" style="flex:1;min-width:120px;"><button class="btn small" id="vCopyUnit" title="Diese Liste als Text kopieren, zum Sichern oder Weitergeben">Kopieren</button><button class="btn small" id="vDeleteUnit">Unit löschen</button></div>
         <div class="vlist" id="vList"></div>
+        <p class="hint" style="margin:8px 0 0;">Wort anklicken = bearbeiten · ✕ = löschen · ausgegraute Wörter gehören zu einer abgewählten Unit</p>
+      </div>
+      <div class="tabpane" data-p="units" hidden>
+        <p class="hint" style="margin:0 0 8px;">Nur <b>aktive</b> Units werden im Kampf, an Stationen, Truhen und Schlössern abgefragt. Vor einer Arbeit: nur die Unit der Arbeit aktiv lassen. Mit dem Gebiet legst du fest, wo eine Unit drankommt.</p>
+        <div class="row" style="margin-bottom:8px;"><button class="btn small" id="vAllOn">Alle aktivieren</button></div>
+        <div class="ulist" id="vUnitList"></div>
+      </div>
+      <div class="tabpane" data-p="packs" hidden>
+        <p class="hint" style="margin:0 0 8px;">Fertige Wortpakete für die 9. und 10. Klasse, je 30 Wörter mit Beispielsatz. Ein Paket wird zu einer eigenen Unit. Deine eigenen Listen bleiben unberührt.</p>
+        <div class="ulist" id="vPackList"></div>
       </div>
       <div class="tabpane" data-p="add" hidden>
         <form id="vAddForm" class="stack" style="gap:10px;">
           <div class="row"><div class="field" style="flex:1;min-width:160px;"><label for="vDe">Deutsch</label><input type="text" id="vDe" placeholder="der Hund" autocomplete="off"></div><div class="field" style="flex:1;min-width:160px;"><label for="vEn">Englisch</label><input type="text" id="vEn" placeholder="dog" autocomplete="off" autocapitalize="off"></div></div>
-          <div class="row"><div class="field" style="flex:1;min-width:160px;"><label for="vUnit">Unit</label><input type="text" id="vUnit" placeholder="Unit 3" list="vUnits"><datalist id="vUnits"></datalist></div><div class="field" style="flex:2;min-width:200px;"><label for="vEx">Beispielsatz (optional)</label><input type="text" id="vEx" placeholder="The dog is sleeping."></div></div>
-          <div class="row"><button class="btn primary" type="submit">Hinzufügen (Enter)</button><span class="hint" id="vAddMsg"></span></div>
+          <div class="row"><div class="field" style="flex:1;min-width:160px;"><label for="vUnit">Unit</label><input type="text" id="vUnit" placeholder="Unit 3" list="vUnits"><datalist id="vUnits"></datalist></div><div class="field" style="flex:2;min-width:200px;"><label for="vEx">Beispielsatz (optional, für Lückentexte)</label><input type="text" id="vEx" placeholder="The dog is sleeping."></div></div>
+          <p class="hint" style="margin:0;">Mehrere richtige Schreibweisen mit Schrägstrich trennen: <b>colour/color</b>. Ein „to“ oder „the“ vor dem Wort darf beim Antworten fehlen.</p>
+          <div class="row" style="align-items:center;"><button class="btn primary" type="submit" id="vAddBtn">Hinzufügen (Enter)</button><button class="btn" type="button" id="vAddCancel" hidden>Abbrechen</button><span class="hint" id="vAddMsg"></span></div>
         </form>
       </div>
       <div class="tabpane" data-p="paste" hidden>
         <div class="stack" style="gap:10px;">
           <p class="hint">Eine Vokabel pro Zeile: <b>deutsch - englisch</b> (auch mit „=", „;", „:" oder Tab getrennt). Ein dritter Teil wird als Beispielsatz übernommen.</p>
           <textarea id="vPaste" rows="8" placeholder="der Wald - forest&#10;gefährlich = dangerous&#10;die Umwelt; environment; We must protect the environment."></textarea>
+          <label class="check"><input type="checkbox" id="vSwap"> Englisch steht vorne (englisch - deutsch) <span class="hint" id="vSwapNote"></span></label>
           <div class="row"><div class="field" style="flex:1;min-width:160px;"><label for="vPasteUnit">Unit</label><input type="text" id="vPasteUnit" placeholder="Unit 3" list="vUnits"></div><button class="btn primary" id="vImport" type="button" style="align-self:flex-end;">Einfügen</button><span class="hint" id="vPasteMsg" style="align-self:flex-end;"></span></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="practice" hidden style="z-index:4;">
+    <div class="card stack" style="width:min(560px,100%);">
+      <div class="row" style="justify-content:space-between;align-items:center;"><div><div class="eyebrow">Wiederholen · ohne Kampf, ohne Zeitdruck</div><h2 id="prTitle">Wörter üben</h2></div><button class="btn small" id="prClose">Schließen</button></div>
+      <div id="prSetup" class="stack" style="gap:12px;">
+        <div class="field"><label for="prUnit">Was üben?</label><select id="prUnit"></select></div>
+        <div class="field"><label for="prCount">Wie viele Wörter?</label><select id="prCount"><option value="10" selected>10</option><option value="20">20</option><option value="0">Alle</option></select></div>
+        <p class="hint" id="prInfo"></p>
+        <div class="row"><button class="btn primary" id="prStart">Los</button></div>
+      </div>
+      <div id="prRun" class="stack" hidden style="gap:10px;">
+        <div class="row" style="justify-content:space-between;align-items:center;"><span class="tag" id="prCountTag">1 / 10</span><span class="tag" id="prScore">0 richtig</span></div>
+        <div class="sprog" id="prProg"></div>
+        <div class="word" id="prWord">—</div>
+        <div class="clozeline" id="prCloze" hidden></div>
+        <form id="prForm" class="stack" style="gap:10px;">
+          <input type="text" id="prAnswer" placeholder="Englisch tippen … Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="choicebox" id="prChoices" hidden></div>
+          <div class="feedback" id="prFeedback"></div>
+          <div class="row" style="justify-content:space-between;"><button class="btn" type="button" id="prSkip">Weiß ich nicht</button><button class="btn primary" type="submit">Antworten</button></div>
+        </form>
+      </div>
+      <div id="prDone" class="stack" hidden style="gap:10px;">
+        <div class="word" id="prResult">0 / 0</div>
+        <p class="muted" id="prResultSub" style="text-align:center;margin:0;"></p>
+        <div class="vlist" id="prWrong"></div>
+        <div class="row"><button class="btn primary" id="prAgain">Fehler nochmal</button><button class="btn" id="prMore">Neue Runde</button><button class="btn" id="prBack">Fertig</button></div>
       </div>
     </div>
   </div>
@@ -696,16 +782,17 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   <div class="overlay" id="lock" hidden>
     <div class="card stack" style="width:min(460px,100%);text-align:center;">
       <div class="eyebrow" id="lockTitle">Vokabel-Schloss</div>
-      <h2 style="margin:0">Sprich das Wort, und das Gitter hebt sich</h2>
+      <h2 style="margin:0" id="lockHead">Sprich das Wort, und das Gitter hebt sich</h2>
       <div class="word" id="lockWord">—</div>
-      <form id="lockForm" class="stack"><input type="text" id="lockInput" autocomplete="off" placeholder="Englisch tippen … Enter = öffnen"><div class="feedback bad" id="lockMsg"></div><div class="row" style="justify-content:center;"><button class="btn primary" type="submit">Öffnen</button><button class="btn" type="button" id="closeLock">Zurück</button></div></form>
+      <div class="hint" id="lockLeft"></div>
+      <form id="lockForm" class="stack"><input type="text" id="lockInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Englisch tippen … Enter = öffnen"><div class="choicebox" id="lockChoices" hidden></div><div class="feedback bad" id="lockMsg"></div><div class="row" style="justify-content:center;"><button class="btn primary" type="submit">Öffnen</button><button class="btn" type="button" id="closeLock">Zurück</button></div></form>
     </div>
   </div>
   <div class="overlay" id="skills" hidden>
     <div class="card wide sp">
       <div class="sp-head" style="--sp-bg:linear-gradient(135deg,#1a0d2a 0%,#5a2a8a 55%,#0f0620 100%);">
         <div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-          <div><div class="eyebrow">Fähigkeitsbaum · ein Punkt pro Level</div><h2>🌿 Fähigkeiten</h2><p class="muted" style="margin:6px 0 0">Freie Punkte: <b id="spLeft">0</b></p></div>
+          <div><div class="eyebrow">Fähigkeitsbaum · ein Punkt pro Level · 99 Stufen</div><h2>🌿 Fähigkeiten</h2><p class="muted" style="margin:6px 0 0">Freie Punkte: <b id="spLeft">0</b></p></div>
           <button class="btn small" id="closeSkills">Schließen</button>
         </div>
       </div>
@@ -724,10 +811,21 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
       <p class="hint" style="padding:0 20px 16px;margin:0;">Jeden Tag drei neue Aufgaben. Belohnung: 60 🪙, 5 💎 und 60 Saison-XP.</p>
     </div>
   </div>
+  <div class="overlay" id="ending" hidden style="z-index:5;">
+    <div class="card stack" style="width:min(560px,100%);text-align:center;">
+      <div class="eyebrow">Abspann</div>
+      <h1 class="wintitle" style="font-size:clamp(26px,5.5vw,42px);margin:0;">Die Schattenfestung <span>ist gefallen</span></h1>
+      <p style="margin:0;">Ignatius liegt im Staub, seine vier Schwerter schweigen. Fünf Gebiete, fünf Bosse – und jeder Schlag war ein Wort, das jetzt sitzt. Gut gekämpft, <b id="endName">Held</b>.</p>
+      <div class="stats" id="endGrid" style="text-align:left;"></div>
+      <p class="hint" style="margin:0;">Die Welt bleibt offen: Gruften, goldene Truhen, Runensplitter und die Waffen der Bosse warten noch. Und mit neuen Wörtern aus dem Englischbuch wird jeder Kampf wieder scharf.</p>
+      <div class="row" style="justify-content:center;"><button class="btn primary" id="endClose">Weiterspielen</button></div>
+    </div>
+  </div>
   <div class="overlay" id="statsScreen" hidden>
     <div class="card stack" style="width:min(520px,100%);">
       <div class="row" style="justify-content:space-between;align-items:center;"><div><div class="eyebrow">Statistik</div><h2>📊 Dein Fortschritt</h2></div><button class="btn small" id="closeStats">Schließen</button></div>
       <div class="stats" id="statsGrid"></div>
+      <div class="row"><button class="btn small" id="endAgain" hidden>🎬 Abspann ansehen</button></div>
     </div>
   </div>
   <div class="overlay" id="forge" hidden>
@@ -748,7 +846,9 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
         </div>
       </div>
       <div class="sp-track" id="stableGrid" style="justify-content:center;"></div>
-      <p class="hint" style="padding:0 20px 16px;margin:0;">Drei Fähigkeiten mit je drei Stufen. Die letzte Stufe kostet Kristalle.</p>
+      <p class="hint" style="padding:0 20px 6px;margin:0;">Drei Fähigkeiten mit je drei Stufen. Die letzte Stufe kostet Kristalle.</p>
+      <div class="eyebrow" style="padding:6px 20px 0;">Felle · Belohnung für alle zehn Runensplitter eines Gebiets</div>
+      <div class="sp-track" id="skinGrid" style="justify-content:center;flex-wrap:wrap;"></div>
     </div>
   </div>
   <div class="overlay" id="newWord" hidden style="z-index:5;">
@@ -770,6 +870,7 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
         <button class="btn" id="pInv">🎒 Inventar <kbd>I</kbd></button>
         <button class="btn" id="pMap">🗺 Karte <kbd>M</kbd></button>
         <button class="btn" id="pVocab">📚 Vokabeln <kbd>V</kbd></button>
+        <button class="btn" id="pPractice">🎯 Üben <kbd>U</kbd></button>
         <button class="btn" id="pSeason">🎫 Saison <kbd>L</kbd></button>
         <button class="btn" id="pDaily">📋 Aufgabe <kbd>Q</kbd></button>
         <button class="btn" id="pSkills">🌿 Fähigkeiten <kbd>K</kbd></button>
@@ -796,9 +897,11 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
       <div class="row" style="justify-content:space-between;align-items:center;"><div style="flex:1;min-width:120px;"><div class="bar hp"><i id="bHp" style="width:100%"></i></div><div class="hpnum" id="bHpNum">100 / 100</div></div><div class="combo">COMBO <span id="bcombo">0</span></div><span class="tag" id="modeTag">Erweiterung · Sanft</span></div>
       <div class="finisher-tag" id="finisher" hidden>FINISHER BEREIT · perfekt schreiben = 3× Schaden</div>
       <div class="word" id="word">—</div>
+      <div class="clozeline" id="clozeLine" hidden></div>
       <div class="timer"><i id="timer"></i></div>
       <form id="answerForm" class="stack" style="gap:10px;">
         <input type="text" id="answer" placeholder="Englisch tippen … Enter = Schlag" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="choicebox" id="choices" hidden></div>
         <div class="feedback" id="feedback"></div>
         <div class="hintline" id="hintText"></div>
         <div class="row" style="justify-content:space-between;"><button class="btn" type="button" id="hintBtn">💡 Hinweis</button><button class="btn" type="button" id="dodge">🤸 Rolle</button><button class="btn" type="button" id="flee">Fliehen</button><button class="btn primary" type="submit">Schlag</button></div>
@@ -808,12 +911,14 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
   <div class="overlay" id="station" hidden>
     <div class="card stack">
-      <div class="row" style="justify-content:space-between;align-items:center;"><div><div class="eyebrow">Vokabel-Station · Wald</div><h2>Lernrunde</h2></div><span class="tag" id="sCount">1 / 6</span></div>
+      <div class="row" style="justify-content:space-between;align-items:center;"><div><div class="eyebrow" id="stEyebrow">Vokabel-Station</div><h2>Lernrunde</h2></div><span class="tag" id="sCount">1 / 6</span></div>
       <div class="sprog" id="sProg"></div>
       <div class="word" id="sWord">—</div>
+      <div class="clozeline" id="sCloze" hidden></div>
       <div class="timer"><i id="sTimer"></i></div>
       <form id="sForm" class="stack" style="gap:10px;">
         <input type="text" id="sAnswer" placeholder="Englisch tippen … Enter" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="choicebox" id="sChoices" hidden></div>
         <div class="hintline" id="sHintText"></div>
         <div class="row"><button class="btn small" type="button" id="sHintBtn">💡 Hinweis</button></div>
         <div class="feedback" id="sFeedback"></div>
@@ -824,17 +929,17 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
   <div class="screen" id="map" hidden>
     <div class="card stack">
-      <div class="row" style="justify-content:space-between;align-items:flex-end;"><div><div class="eyebrow">Map-Menü</div><h2 style="margin:0">Weltkarte</h2></div><div class="legend"><span class="chip">🏕️ Lager</span><span class="chip">💀 Boss</span><span class="chip"><i style="background:#e6a23c"></i>Truhe</span><span class="chip"><i style="background:#35d6a0"></i>Station</span><span class="chip"><i style="background:#ff6b6b"></i>Troll</span><span class="chip">🏠 Hütte</span><span class="chip">🏛️ Ruine</span><span class="chip">🔥 Lagerfeuer: anklicken = Schnellreise</span></div></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end;"><div><div class="eyebrow">Map-Menü</div><h2 style="margin:0">Weltkarte</h2></div><div class="legend"><span class="chip">🏕️ Lager</span><span class="chip">💀 Boss</span><span class="chip"><i style="background:#e6a23c"></i>Truhe</span><span class="chip"><i style="background:#35d6a0"></i>Station</span><span class="chip"><i style="background:#ff6b6b"></i>Gegner</span><span class="chip">🏠 Hütte</span><span class="chip">🏛️ Ruine</span><span class="chip">🔥 Lagerfeuer: anklicken = Schnellreise</span></div></div>
       <div class="wmwrap"><canvas id="worldmap" width="800" height="800"></canvas></div>
       <div class="map">
         <div class="zone active" data-zone="forest"><div class="n">🌲 Wald</div><div class="s">Waldtroll · Lvl 10<br>Großer See im Osten</div></div>
-        <div class="zone lock" data-zone="desert"><div class="n">🏜️ Wüste</div><div class="s">Sandwurm · Lvl 25<br>Oase, Mesa, Sandsturm · anklicken = reisen</div></div>
+        <div class="zone lock" data-zone="desert"><div class="n">🏜️ Wüste</div><div class="s">Sandwurm · Lvl 25<br>Oase, Mesa, Sandsturm</div></div>
         <div class="zone lock" data-zone="cherry"><div class="n">🌸 Kirschen</div><div class="s">Kirschgeist · Lvl 50<br>Blütenbäume, Spiegelsee, Blütenwind</div></div>
         <div class="zone lock" data-zone="volcano"><div class="n">🌋 Vulkan</div><div class="s">Lavadrache · Lvl 75<br>Asche, Lavaseen, Krater</div></div>
         <div class="zone lock" data-zone="shadow"><div class="n">👑 Schattenfestung</div><div class="s">Ignatius · Lvl 100<br>4 Phasen, 4 Schwerter</div></div>
       </div>
       <p class="hint">Händler erscheint um <b id="merchant">—</b> · Truhen setzen sich um Mitternacht zurück</p>
-      <div class="row"><button class="btn primary" id="closeMap">Zurück in den Wald</button></div>
+      <div class="row"><button class="btn primary" id="closeMap">Zurück ins Spiel</button></div>
     </div>
   </div>
 
